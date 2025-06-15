@@ -1,0 +1,35 @@
+<div class="container-fluid">
+  <h1>Project Details</h1>
+
+  <table>
+    <tr>
+      <th>Name:</th>
+      <td><%= @project.name %></td>
+    </tr>
+
+    <tr>
+      <th>Raw Footage Link:</th>
+      <td>
+        <% if @project.raw_footage_link.present? %>
+          <%= link_to @project.raw_footage_link, @project.raw_footage_link, target: "_blank" %>
+        <% else %>
+          <em>Not provided</em>
+        <% end %>
+      </td>
+    </tr>
+
+    <tr>
+      <th>Status:</th>
+      <td><%= @project.status %></td>
+    </tr>
+
+    <tr>
+      <th>Project Manager:</th>
+      <td><%= @project.project_manager.name %></td>
+    </tr>
+  </table>
+
+  <br>
+
+  <%= link_to 'Back to Projects', projects_path, class: 'btn btn-secondary' %>
+</div>

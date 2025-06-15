@@ -1,0 +1,35 @@
+<div class="container-fluid">
+  <h1>My Projects</h1>
+
+  <% if @projects.any? %>
+    <table class="table table-bordered text-center">
+      <thead>
+        <tr>
+          <th>Project Name</th>
+          <th>Video Types</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @projects.each do |project| %>
+          <tr>
+            <td><%= project.name %></td>
+            <td>
+              <% project.video_types.each do |video_type| %>
+                <span class="badge bg-secondary"><%= video_type.title %></span>
+              <% end %>
+            <td>
+              <%= link_to 'View Details', project_path(project), class: 'btn btn-primary btn-sm' %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>You don't have any projects yet.</p>
+  <% end %>
+
+  <br>
+
+  <%= link_to 'Order Project', new_order_path, class: 'btn btn-success' %>
+</div>

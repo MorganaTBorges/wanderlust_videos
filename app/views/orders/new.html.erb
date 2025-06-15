@@ -1,0 +1,43 @@
+<div class="container-fluid">
+  <h1>Select Videos</h1>
+
+  <%= form_with model: @project, url: orders_path do |form| %>
+    <table>
+      <thead>
+        <tr>
+          <th>Video Type</th>
+          <th>Price</th>
+          <th>Select</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @video_types.each do |video| %>
+          <tr>
+            <td><%= video.title %></td>
+            <td><%= number_to_currency(video.price) %></td>
+            <td>
+              <%= check_box_tag "project[video_type_ids][]", video.id %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <br>
+
+    <h3>Project Name</h3>
+    <%= form.text_field :name %>
+
+    <h3>Raw Footage Link</h3>
+    <%= form.text_field :raw_footage_link %>
+
+    <br><br>
+
+    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
+      Pay
+    </button>
+
+    <%= render 'orders/new/payment_modal' %>
+
+  <% end %>
+</div>
